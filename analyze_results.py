@@ -506,44 +506,67 @@ def main() -> None:
 
 	# 1. Primary Comparison: Baseline vs. Off-Road Termination Wrapper
 	print("Analyzing Baseline vs. Off-Road Termination...")
-	comparison_conditions = {
+	off_road_conditions = {
 		"baseline": "Baseline (Standard Termination)",
 		"off_road_term": "Off-Road Termination Wrapper",
 	}
-
-	# Vector figure (no matplotlib dependency)
 	plot_comparison_svg(
-		comparison_conditions,
+		off_road_conditions,
 		"CarRacing-v3 PPO: Baseline vs. Off-Road Early Termination",
 		"fig_baseline_vs_off_road.svg",
 	)
-
-	# Publication PNG figures (when matplotlib is available)
 	plot_comparison(
-		comparison_conditions,
+		off_road_conditions,
 		"CarRacing-v3 PPO: Baseline vs. Off-Road Early Termination",
 		"fig_baseline_vs_off_road.png",
 	)
-	plot_comparison(
-		comparison_conditions,
-		"CarRacing-v3 PPO: Baseline vs. Off-Road Early Termination",
-		"baseline_vs_off_road.png",
-	)
 
-	# Optional additional comparisons if present
+	# 2. Advantage Estimation (RTG vs GAE)
+	adv_conditions = {
+		"adv_rtg": "Rewards-To-Go (No GAE)",
+		"baseline": "GAE (lambda=0.95, Baseline)",
+	}
+	plot_comparison_svg(
+		adv_conditions,
+		"CarRacing-v3 PPO: Advantage Estimation (Rewards-To-Go vs. GAE)",
+		"fig1_advantage_estimation.svg",
+	)
 	plot_comparison(
-		{"adv_rtg": "Rewards-To-Go (No GAE)", "adv_gae": "GAE (lambda=0.95)"},
-		"Advantage Estimation on CarRacing-v3: Rewards-To-Go vs. GAE",
+		adv_conditions,
+		"CarRacing-v3 PPO: Advantage Estimation (Rewards-To-Go vs. GAE)",
 		"fig1_advantage_estimation.png",
 	)
-	plot_comparison(
-		{"clip_0.1": "Clip epsilon = 0.1", "clip_0.2": "Clip epsilon = 0.2", "clip_0.3": "Clip epsilon = 0.3"},
-		"PPO Clipping Parameter Sensitivity on CarRacing-v3",
-		"fig2_ppo_clipping.png",
+
+	# 3. PPO Clipping Parameter Sensitivity
+	clip_conditions = {
+		"clip_0.1": "Clip eps = 0.1 (Conservative)",
+		"baseline": "Clip eps = 0.2 (Baseline)",
+		"clip_0.3": "Clip eps = 0.3 (Aggressive)",
+	}
+	plot_comparison_svg(
+		clip_conditions,
+		"CarRacing-v3 PPO: Clipping Parameter Sensitivity (eps in {0.1, 0.2, 0.3})",
+		"fig2_ppo_clipping.svg",
 	)
 	plot_comparison(
-		{"ent_0.0": "Entropy coef = 0.0", "ent_0.01": "Entropy coef = 0.01"},
-		"Entropy Regularization Exploration on CarRacing-v3",
+		clip_conditions,
+		"CarRacing-v3 PPO: Clipping Parameter Sensitivity (eps in {0.1, 0.2, 0.3})",
+		"fig2_ppo_clipping.png",
+	)
+
+	# 4. Entropy Regularization Exploration
+	ent_conditions = {
+		"ent_0.0": "No Entropy Bonus (coef = 0.0)",
+		"baseline": "Baseline Entropy Bonus (coef = 0.01)",
+	}
+	plot_comparison_svg(
+		ent_conditions,
+		"CarRacing-v3 PPO: Entropy Regularization (coef in {0.0, 0.01})",
+		"fig3_entropy_regularization.svg",
+	)
+	plot_comparison(
+		ent_conditions,
+		"CarRacing-v3 PPO: Entropy Regularization (coef in {0.0, 0.01})",
 		"fig3_entropy_regularization.png",
 	)
 
